@@ -46,3 +46,31 @@ Defaults to ~/code/rust.
 ```bash
 ./clean-rust-projects.sh ~/code/rust
 ```
+
+# clean-gone-branches.sh
+
+## Description
+
+Lists local git branches whose remote branch no longer exists (typically
+because the pull request was merged or closed) and optionally deletes them.
+Nothing is deleted unless --delete is passed. Deletion is forced (git branch -D).
+
+## Usage
+```bash
+./clean-gone-branches.sh [--delete] [REPO_DIR]
+```
+
+## Arguments
+
+- --delete (optional)
+Delete the listed branches. Without it, the script only lists them.
+
+- REPO_DIR (optional)
+Git repository to check.
+Defaults to the current directory.
+
+## Example
+```bash
+./clean-gone-branches.sh ~/code/my-project
+./clean-gone-branches.sh --delete ~/code/my-project
+```
