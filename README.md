@@ -1,75 +1,62 @@
 # Scripts
 
-A collection of personal utility scripts.
-Each script is self-contained and documented below.
+A collection of small, self-contained utility scripts that automate common
+development tasks.
 
-The goal of this repository is to keep simple, reusable helpers
-that automate common development tasks.
+| Script | What it does |
+|---|---|
+| [`clean-rust-projects.sh`](#clean-rust-projectssh) | Runs `cargo clean` in every Rust project under a folder |
+| [`clean-gone-branches.sh`](#clean-gone-branchessh) | Lists or deletes local git branches whose remote branch is gone |
+
+## Usage
+
+Run a script directly. Every script supports `--help`.
+
+```bash
+./<script-name>.sh [args]
+./<script-name>.sh --help
+```
 
 ---
 
-## Usage
+## clean-rust-projects.sh
 
-Make a script executable:
+Runs `cargo clean` for every Rust project (detected by `Cargo.toml`) under a
+directory. This frees disk space by removing large `target/` directories.
 
-```bash
-chmod +x <script-name>.sh
-```
-
-Run it directly:
-```bash
-./<script-name>.sh [args]
-```
-
-# Example script
-
-# clean-rust-projects.sh
-
-## Description
-
-Recursively scans subdirectories under a given root directory and runs
-cargo clean for every Rust project (detected by the presence of Cargo.toml).
-This helps free disk space by removing large target/ directories.
-
-## Usage
 ```bash
 ./clean-rust-projects.sh [ROOT_DIR]
 ```
 
-## Arguments
+| Argument | Required | Default | Description |
+|---|---|---|---|
+| `ROOT_DIR` | no | `~/code/rust` | Directory to scan |
 
-- ROOT_DIR (optional)
-Directory to scan.
-Defaults to ~/code/rust.
+Example:
 
-## Example
 ```bash
 ./clean-rust-projects.sh ~/code/rust
 ```
 
-# clean-gone-branches.sh
+---
 
-## Description
+## clean-gone-branches.sh
 
-Lists local git branches whose remote branch no longer exists (typically
-because the pull request was merged or closed) and optionally deletes them.
-Nothing is deleted unless --delete is passed. Deletion is forced (git branch -D).
+Lists local git branches whose remote branch no longer exists, typically
+because the pull request was merged or closed. Nothing is deleted unless
+`--delete` is passed. Deletion is forced (`git branch -D`).
 
-## Usage
 ```bash
 ./clean-gone-branches.sh [--delete] [REPO_DIR]
 ```
 
-## Arguments
+| Argument | Required | Default | Description |
+|---|---|---|---|
+| `--delete` | no | off | Delete the listed branches instead of only listing them |
+| `REPO_DIR` | no | current directory | Git repository to check |
 
-- --delete (optional)
-Delete the listed branches. Without it, the script only lists them.
+Example:
 
-- REPO_DIR (optional)
-Git repository to check.
-Defaults to the current directory.
-
-## Example
 ```bash
 ./clean-gone-branches.sh ~/code/my-project
 ./clean-gone-branches.sh --delete ~/code/my-project
